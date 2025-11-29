@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alba Sound</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div id="landing-page">
+        <h1 class="landing-title cursive-font">Alba Sound</h1>
+        <button class="btn-enter" onclick="enterApp()">▶ PLAY</button>
+        <div class="copyright-text">Copyright 2026 - Creador Juan David Romo Papmija</div>
+    </div>
+
+    <div id="main-container">
+        
+        <div class="column" id="col-pistas">
+            <div class="column-header">
+                <span class="column-title">Pistas</span>
+                <button class="add-btn" onclick="triggerInput('input-pistas')">+ Agregar</button>
+                <input type="file" id="input-pistas" class="file-input" multiple accept="audio/*" onchange="handleFiles(this, 'list-pistas')">
+            </div>
+            <div class="track-list" id="list-pistas">
+                </div>
+        </div>
+
+        <div class="column" id="col-fondos">
+            <div class="column-header">
+                <span class="column-title">Fondos</span>
+                <button class="add-btn" onclick="triggerInput('input-fondos')">+ Agregar</button>
+                <input type="file" id="input-fondos" class="file-input" multiple accept="audio/*" onchange="handleFiles(this, 'list-fondos')">
+            </div>
+            <div class="track-list" id="list-fondos">
+                </div>
+        </div>
+
+    </div>
+
+    <div id="footer">
+        <button class="footer-btn btn-global-play" id="global-play-btn" onclick="toggleGlobalPlay()">Reproducir Todo</button>
+        <button class="footer-btn btn-global-delete" id="global-delete-btn" onclick="requestDelete()">Borrar Todo</button>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

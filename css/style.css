@@ -1,0 +1,463 @@
+/* --- VARIABLES DE PALETA VIBRANTE (MODO OFFLINE) --- */
+:root {
+    --bg-dark: #0a0a12;
+    --card-bg: #161623;
+    --neon-cyan: #00f3ff;
+    --neon-purple: #bc13fe;
+    --neon-pink: #ff0055;
+    --text-main: #ffffff;
+    --text-muted: #aaaaaa;
+    --shadow-soft: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* --- FUENTE CURSIVA OFFLINE (Web-safe) --- */
+.cursive-font {
+    font-family: 'Brush Script MT', 'Segoe Script', 'Lucida Handwriting', cursive; 
+}
+
+/* --- KEYFRAMES DE ANIMACIÓN --- */
+@keyframes gradient-bg {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes title-pulse {
+    0% { opacity: 1; text-shadow: 0 0 10px var(--neon-purple), 0 0 20px var(--neon-purple); }
+    50% { opacity: 0.8; text-shadow: 0 0 5px var(--neon-purple); }
+    100% { opacity: 1; text-shadow: 0 0 10px var(--neon-purple), 0 0 20px var(--neon-purple); }
+}
+
+/* --- ESTILOS GENERALES --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    outline: none;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); 
+    -webkit-tap-highlight-color: transparent; /* Elimina flash azul en móviles */
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    /* Usamos dvh (dynamic viewport height) para móviles para evitar problemas con la barra de navegación */
+    height: 100vh; 
+    height: 100dvh; 
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    overflow: hidden; 
+}
+
+/* --- PANTALLA DE INICIO / LANDING PAGE --- */
+#landing-page {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(-45deg, #120458, var(--neon-purple), #001eff);
+    background-size: 400% 400%; 
+    animation: gradient-bg 9s ease infinite; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    text-align: center;
+}
+
+.landing-title {
+    font-size: clamp(50px, 12vw, 120px); /* Clamp asegura tamaño correcto en cualquier pantalla */
+    margin-bottom: 50px;
+    color: #fff;
+    letter-spacing: 2px;
+    animation: title-pulse 3s infinite; 
+    padding: 0 20px;
+}
+
+.btn-enter {
+    background-color: transparent;
+    color: #fff;
+    border: 3px solid var(--neon-cyan);
+    padding: 15px 60px;
+    font-size: clamp(20px, 5vw, 28px);
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.btn-enter:hover {
+    background-color: var(--neon-cyan);
+    color: #000;
+    box-shadow: 0 0 40px var(--neon-cyan);
+    transform: scale(1.05);
+}
+
+.copyright-text {
+    position: absolute;
+    bottom: 20px;
+    font-size: 12px;
+    color: #ffffff; 
+    font-weight: 300;
+    opacity: 0.8;
+    width: 100%;
+    padding: 0 10px;
+}
+
+/* --- ESTRUCTURA PRINCIPAL --- */
+#main-container {
+    display: flex;
+    flex: 1; /* Ocupa todo el espacio restante entre header (si hubiera) y footer */
+    overflow: hidden; /* Evita scroll en el contenedor principal */
+    padding: 15px;
+    gap: 15px;
+    background: radial-gradient(circle at center, #1a1a2e 0%, #000000 100%);
+    /* Asegura que los hijos no desborden */
+    min-height: 0; 
+}
+
+.column {
+    flex: 1; 
+    display: flex;
+    flex-direction: column;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-soft);
+    /* Importante para flexbox anidado con scroll */
+    min-height: 0; 
+}
+
+.column-header {
+    padding: 15px;
+    background: linear-gradient(90deg, rgba(188, 19, 254, 0.2) 0%, rgba(0, 0, 0, 0) 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0; /* Header no se encoge */
+}
+
+.column-title {
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--neon-cyan);
+    font-size: 1rem;
+    text-shadow: 0 0 5px rgba(0, 243, 255, 0.5);
+}
+
+.add-btn {
+    background: transparent;
+    border: 2px solid var(--neon-purple);
+    color: var(--neon-purple);
+    padding: 6px 15px;
+    cursor: pointer;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.add-btn:hover {
+    background-color: var(--neon-purple);
+    color: #fff;
+    box-shadow: 0 0 15px var(--neon-purple);
+}
+
+.file-input { display: none; }
+
+.track-list {
+    flex: 1;
+    overflow-y: auto; 
+    padding: 10px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--neon-purple) transparent;
+}
+
+/* --- REPRODUCTOR INDIVIDUAL (ADAPTATIVO) --- */
+.player-card {
+    background-color: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+.player-card.is-playing {
+    background: linear-gradient(135deg, rgba(0, 243, 255, 0.1), rgba(188, 19, 254, 0.05));
+    border: 1px solid var(--neon-cyan);
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.15);
+}
+
+.player-card.is-playing::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--neon-cyan);
+    box-shadow: 0 0 10px var(--neon-cyan);
+}
+
+/* SOLUCIÓN PUNTO 2: Títulos adaptables */
+.track-name {
+    font-size: 15px;
+    font-weight: 500;
+    color: #eee;
+    /* Permitir que el texto baje de línea si es largo */
+    white-space: normal; 
+    word-break: break-word;
+    line-height: 1.2;
+}
+
+/* SOLUCIÓN PUNTOS 3, 4, 5, 6: Controles Flexibles */
+.controls-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap; /* Permitir que los botones bajen si no caben */
+}
+
+.btn-control {
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    padding: 8px 12px;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    flex-shrink: 0; /* Evitar que los botones se aplasten */
+}
+
+.btn-play { 
+    background-color: #333;
+    color: #fff;
+    border: 1px solid #555;
+    min-width: 60px;
+    text-align: center;
+}
+
+.is-playing .btn-play {
+    background-color: var(--neon-cyan);
+    color: #000;
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 10px var(--neon-cyan);
+}
+
+.btn-delete { 
+    background-color: rgba(255, 0, 85, 0.1); 
+    color: var(--neon-pink); 
+    border: 1px solid var(--neon-pink);
+    /* Margin auto empuja el botón al final de la línea disponible */
+    margin-left: auto; 
+}
+
+.btn-delete:hover {
+    background-color: var(--neon-pink);
+    color: #fff;
+    box-shadow: 0 0 10px var(--neon-pink);
+}
+
+.timeline {
+    flex: 1; /* Ocupa el espacio disponible */
+    cursor: pointer;
+    height: 4px;
+    background: #333;
+    border-radius: 2px;
+    appearance: none;
+    -webkit-appearance: none;
+    min-width: 80px; /* Ancho mínimo para que sea usable */
+}
+
+.timeline::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--neon-cyan);
+    cursor: pointer;
+}
+
+.time-display {
+    font-size: 10px;
+    color: var(--text-muted);
+    font-family: monospace;
+    white-space: nowrap;
+}
+
+.volume-wrapper { 
+    position: relative; 
+    display: flex; 
+    align-items: center; 
+}
+
+.btn-volume { 
+    color: var(--text-muted); 
+    cursor: pointer; 
+    font-size: 16px; 
+    margin-right: 5px; 
+}
+
+.volume-slider { 
+    width: 0; 
+    overflow: hidden; 
+    opacity: 0; 
+    background: var(--neon-purple); 
+    height: 4px; 
+    border-radius: 2px; 
+    -webkit-appearance: none; 
+    transition: width 0.3s, opacity 0.3s; 
+}
+
+.volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 10px;
+    height: 10px;
+    background: #fff;
+    border-radius: 50%;
+}
+
+/* Hover para desktop */
+@media (hover: hover) {
+    .volume-wrapper:hover .volume-slider { 
+        width: 50px; 
+        opacity: 1; 
+        margin-right: 5px; 
+    }
+}
+
+/* --- FOOTER --- */
+#footer {
+    /* Altura fija segura */
+    height: 80px; 
+    min-height: 80px;
+    background: rgba(10, 10, 18, 0.95);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-shrink: 0; /* NUNCA se encoge */
+    backdrop-filter: blur(10px);
+    z-index: 100; /* Asegura que esté por encima */
+    padding: 0 10px;
+}
+
+.footer-btn {
+    border: none;
+    padding: 12px 25px;
+    font-size: 14px;
+    font-weight: 800;
+    border-radius: 50px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    white-space: nowrap; /* Evita que el texto del botón se rompa feo */
+}
+
+.btn-global-play {
+    background-color: transparent;
+    border: 2px solid var(--neon-cyan);
+    color: var(--neon-cyan);
+}
+
+.btn-global-delete { 
+    background-color: transparent;
+    border: 2px solid var(--neon-pink);
+    color: var(--neon-pink);
+}
+
+/* --- MEDIA QUERIES PARA MÓVILES (SOLUCIÓN TOTAL) --- */
+@media (max-width: 768px) {
+    
+    /* Ajuste del contenedor principal en móvil */
+    #main-container {
+        flex-direction: column; /* Columnas una debajo de otra */
+        padding: 10px;
+        gap: 10px;
+    }
+
+    /* Altura flexible para las columnas en móvil */
+    .column {
+        flex: 1; /* Repartir espacio equitativamente */
+        width: 100%;
+        margin: 0;
+    }
+
+    /* SOLUCIÓN PUNTO 6: Rediseño completo de la tarjeta en móvil */
+    .controls-row {
+        /* Usamos Grid o Flex Wrap para ordenar los elementos lógicamente en poco espacio */
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px 10px; /* gap vertical 8px, horizontal 10px */
+    }
+
+    /* Orden de elementos en móvil para máxima usabilidad */
+    
+    /* Fila 1: Botón Play (grande) y Tiempo */
+    .btn-play {
+        flex: 1; /* Crece para ser fácil de tocar */
+        height: 35px;
+        order: 1;
+    }
+
+    .time-display {
+        order: 2;
+        font-size: 11px;
+    }
+
+    /* Fila 2: Línea de tiempo (ancho completo) */
+    .timeline {
+        order: 3;
+        width: 100%; /* Ocupa toda una línea nueva */
+        flex-basis: 100%;
+        height: 8px; /* Un poco más gruesa para el dedo */
+        margin: 5px 0;
+    }
+
+    /* Fila 3: Volumen y Eliminar */
+    .volume-wrapper {
+        order: 4;
+        flex: 1;
+    }
+    
+    /* SOLUCIÓN PUNTO 4 y 5: Volumen siempre visible en móvil */
+    .volume-slider {
+        width: 60px !important; /* Forzar visibilidad */
+        opacity: 1 !important;
+        margin-left: 5px;
+    }
+
+    .btn-delete {
+        order: 5;
+        flex: 0 0 auto;
+        margin-left: 0;
+    }
+
+    /* Ajustes del Footer en móvil */
+    #footer {
+        padding: 10px;
+        gap: 10px;
+    }
+
+    .footer-btn {
+        padding: 10px 15px;
+        font-size: 11px;
+        flex: 1; /* Botones ocupan ancho igual */
+    }
+}
